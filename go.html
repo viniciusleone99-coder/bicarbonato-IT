@@ -8,32 +8,13 @@
 <link rel="icon" href="data:,">
 <script>
 (function () {
-  var DEST = {
-    cakto: 'https://pay.cakto.com.br/y3zeqz7',
-    kashpay: 'https://checkout.kashpay.com.br/checkout/checkout-1794310781772'
-  };
-  var KEY = 'pm_gateway_split_v1';
   var params = new URLSearchParams(location.search);
-  var force = params.get('force');
-  var choice = null;
-  if (force === 'cakto' || force === 'kashpay') {
-    choice = force;
-  } else {
-    try { choice = localStorage.getItem(KEY); } catch (e) {}
-    if (choice !== 'cakto' && choice !== 'kashpay') {
-      var m = document.cookie.match(/(?:^|;\s*)pm_gateway_split_v1=(cakto|kashpay)(?:;|$)/);
-      choice = m ? m[1] : null;
-    }
-    if (choice !== 'cakto' && choice !== 'kashpay') {
-      choice = Math.random() < 0.5 ? 'cakto' : 'kashpay';
-    }
-    try { localStorage.setItem(KEY, choice); } catch (e) {}
-    document.cookie = KEY + '=' + choice + '; Max-Age=' + (60*60*24*30) + '; Path=/; SameSite=Lax; Secure';
-  }
-  var out = new URL(DEST[choice]);
+  var out = new URL('https://checkout.kashpay.com.br/checkout/checkout-1794310781772');
   params.forEach(function (value, key) {
     if (key !== 'force') out.searchParams.set(key, value);
   });
+  try { localStorage.setItem('pm_gateway_split_v1', 'kashpay'); } catch (e) {}
+  document.cookie = 'pm_gateway_split_v1=kashpay; Max-Age=' + (60*60*24*30) + '; Path=/; SameSite=Lax; Secure';
   location.replace(out.href);
 })();
 </script>
