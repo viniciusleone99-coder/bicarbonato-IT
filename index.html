@@ -75,6 +75,53 @@ h1{font-size:28px;line-height:1.15;width:100%}
 .sound-hint{color:#bbb}
 footer{color:#888}
 @media(max-width:600px){h1{font-size:24px}.eps{grid-template-columns:repeat(2,1fr)}}
+
+/* === Plataforma v2: uma tela, sem rolagem vertical === */
+html,body{height:100%;overflow:hidden}
+body{background:radial-gradient(900px 600px at 20% 0%,rgba(229,9,20,.16),transparent 60%),radial-gradient(800px 500px at 90% 100%,rgba(70,211,105,.07),transparent 60%),#0b0b0f!important}
+.page-wrapper{height:100dvh;max-height:100dvh;max-width:560px;padding:10px 14px 10px;display:flex;flex-direction:column;gap:0;overflow:hidden}
+.topbar{flex:none;margin-bottom:8px}
+.logo{display:flex;align-items:center;gap:9px;font-size:19px}
+.logo .mark{width:36px;height:36px;border-radius:8px;background:linear-gradient(145deg,#f6121d,#a80410);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;font-style:italic;color:#fff;box-shadow:0 6px 18px rgba(229,9,20,.35)}
+.logo .name span{color:#e50914;display:block}
+.live{display:flex;align-items:center;gap:7px}
+.live .dot{width:8px;height:8px;border-radius:50%;background:#ff3b30;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.video-container{flex:none;margin:0 auto;width:min(92vw,430px,calc((100dvh - 352px)*0.5625));min-width:190px;border:1px solid #2b2b33}
+.sound-hint{flex:none;margin-top:7px;font-size:12.5px;justify-content:center}
+.eyebrow{flex:none;margin:9px 0 3px;font-size:11px}
+h1{flex:none;font-size:clamp(19px,5.4vw,27px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.meta{flex:none;margin:5px 0 0;font-size:13px}
+.desc{flex:none;margin-top:6px;font-size:13.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.actions{flex:none;margin:10px 0 4px;font-size:12px}
+.actions span{line-height:1.5}
+.next{flex:none;margin-top:4px;content-visibility:visible}
+.next h2{font-size:17px;margin-bottom:8px;border-bottom:2px solid #e50914;display:inline-block;padding-bottom:3px}
+.eps{display:flex;gap:10px;overflow-x:auto;overflow-y:hidden;padding-bottom:2px;scrollbar-width:none}
+.eps::-webkit-scrollbar{display:none}
+.ep{position:relative;flex:1 0 31%;min-height:0;height:92px;padding:0;overflow:hidden;border-radius:12px;text-align:left}
+.ep .blur{position:absolute;inset:-12px;filter:blur(9px) brightness(.75);background:linear-gradient(150deg,#7a4a21,#2c1c10 55%,#101820)}
+.ep:nth-child(2) .blur{background:linear-gradient(150deg,#31556e,#16222e 55%,#241a10)}
+.ep:nth-child(3) .blur{background:linear-gradient(150deg,#6e2430,#2a1016 55%,#101820)}
+.ep .lock{position:absolute;top:50%;left:50%;transform:translate(-50%,-78%);width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;font-size:16px;margin:0}
+.ep .cap{position:absolute;left:8px;right:8px;bottom:7px;font-weight:800;font-size:12.5px;text-shadow:0 1px 6px #000}
+.ep .cap small{display:block;color:#ddd;font-weight:600;font-size:10.5px;margin-top:1px}
+footer{display:none}
+@media(max-height:640px){.desc,.actions{display:none}.video-container{width:min(92vw,430px,calc((100dvh - 252px)*0.5625))}}
+@media(min-width:820px){
+ .page-wrapper{max-width:1180px;padding:16px 28px 18px;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto 1fr auto auto auto auto auto auto;column-gap:34px;align-content:start}
+ .topbar{grid-column:1/3}
+ .video-container{grid-row:2/9;width:min(460px,calc((100dvh - 104px)*0.5625));align-self:start}
+ .sound-hint{grid-column:2;justify-content:flex-start;margin-top:14px}
+ .eyebrow{grid-column:2;margin-top:16px}
+ h1{grid-column:2;font-size:40px;white-space:normal}
+ .meta{grid-column:2;font-size:15px;margin-top:10px}
+ .desc{grid-column:2;font-size:16px;-webkit-line-clamp:3;max-width:620px}
+ .actions{grid-column:2;justify-content:flex-start;gap:44px;margin:18px 0 8px}
+ .next{grid-column:2;margin-top:14px}
+ .ep{height:128px}
+ .ep .cap{font-size:15px}
+}
 </style>
 <script>
 window.trackStep = function(name){
@@ -92,7 +139,7 @@ window.withParams = function(url) {
 </head>
 <body>
   <div class="page-wrapper">
-    <div class="topbar"><div class="logo">Protocollo<span>Maschile</span></div><div class="live">● IN DIRETTA<small>stanno guardando ora</small></div></div>
+    <div class="topbar"><div class="logo"><span class="mark">P</span><span class="name">Protocollo<span>Maschile</span></span></div><div class="live"><span class="dot"></span><span>IN DIRETTA<small>stanno guardando ora</small></span></div></div>
     <div class="video-container">
       <vturb-smartplayer id="ab-6af2fe7f052f0370d04990d6" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/c042ea0d-e366-417f-b903-726dc83989c3/ab-test/6af2fe7f052f0370d04990d6/player.js", s.async=!0,document.head.appendChild(s); </script> <script>(function(){var c=document.querySelector('.video-container');if(!c)return;var done=function(){c.classList.add('player-ready')};var check=function(){var p=c.querySelector('vturb-smartplayer');if(p&&(p.children.length||p.shadowRoot))done()};new MutationObserver(check).observe(c,{childList:true,subtree:true});setTimeout(done,12000);})();</script>
     </div>
@@ -127,12 +174,11 @@ window.withParams = function(url) {
     <h1>Episodio 1 — Il Metodo del Bicarbonato</h1>
     <div class="meta">25 min · Benessere maschile · HD · <b>Nuovo</b></div>
     <p class="desc">Nel primo episodio scoprirai il protocollo naturale in 3 fasi che gli uomini over 40 stanno usando per ritrovare energia, vitalità e benessere quotidiano. <strong>Guarda fino alla fine.</strong></p>
-    <div class="actions"><span>▶<br>Guarda</span><span>＋<br>La mia lista</span><span>↗<br>Condividi</span><span>🔖<br>Salva</span></div>
+    <div class="actions"><span>👍<br>Mi piace</span><span>＋<br>Aggiungi</span><span>↗<br>Condividi</span><span>🔖<br>Salva</span></div>
     <section class="next"><h2>Prossimi episodi</h2><div class="eps">
-      <div class="ep"><span class="lock">🔒</span>EP. 2<br>Le 3 Errori da Evitare<small>Bloccato</small></div>
-      <div class="ep"><span class="lock">🔒</span>EP. 3<br>La Routine della Mattina<small>Bloccato</small></div>
-      <div class="ep"><span class="lock">🔒</span>EP. 4<br>Il Piano dei 7 Giorni<small>Bloccato</small></div>
-      <div class="ep"><span class="lock">🔒</span>EP. 5<br>Domande Frequenti<small>Bloccato</small></div>
+      <div class="ep"><div class="blur"></div><span class="lock">🔒</span><div class="cap">EP. 2 · GlucoMax<small>Bloccato</small></div></div>
+      <div class="ep"><div class="blur"></div><span class="lock">🔒</span><div class="cap">EP. 3 · Acceleratore<small>Bloccato</small></div></div>
+      <div class="ep"><div class="blur"></div><span class="lock">🔒</span><div class="cap">EP. 4 · Red Protocoll<small>Bloccato</small></div></div>
     </div></section>
   </div>
   <div id="exitOfferOverlay" class="exit-offer-overlay" role="dialog" aria-modal="true" aria-labelledby="exitOfferTitle" aria-hidden="true">
