@@ -118,6 +118,12 @@ footer{display:none}
  .video-container{width:min(430px,calc((100dvh - 352px)*0.5625))}
  h1{font-size:27px}
 }
+
+/* === Rolagem curta: descer um pouquinho para ver o carrossel completo === */
+html,body{height:auto;overflow-x:hidden;overflow-y:auto}
+body{min-height:100dvh}
+.page-wrapper{height:auto;max-height:none;min-height:100dvh;overflow:visible;padding-bottom:34px}
+.next{padding-bottom:6px}
 </style>
 <script>
 window.trackStep = function(name){
