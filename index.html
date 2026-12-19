@@ -76,7 +76,28 @@
     .exit-offer-accept:active { transform: translateY(1px); }
     .exit-offer-decline { margin-top: 14px; border: 0; background: transparent; color: #777; font-size: 13px; text-decoration: underline; cursor: pointer; }
     @media (max-width: 600px) { .gate-title { font-size: 21px; } .exit-offer-modal { max-width: 390px; padding: 25px 18px 18px; border-radius: 16px; } .exit-offer-title { font-size: 24px; } .exit-offer-copy { font-size: 15px; } }
-  </style>
+  
+body{background:#0b0b0f!important;color:#fff;font-family:Inter,Arial,sans-serif;justify-content:flex-start}
+.page-wrapper{max-width:560px;margin:0 auto;padding:18px 16px 28px;justify-content:flex-start}
+.topbar{width:100%;display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.logo{font-weight:900;font-size:20px;line-height:1}.logo span{color:#e50914;display:block}
+.live{border:1px solid #333;background:#17171d;border-radius:10px;padding:8px 10px;color:#ff3b30;font-size:12px;font-weight:800;letter-spacing:.08em}
+.live small{display:block;color:#ccc;font-weight:500;letter-spacing:0;margin-top:2px}
+.headline{display:none}
+.video-container{width:100%;max-width:430px;border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.55)}
+.eyebrow{color:#e50914;font-size:12px;font-weight:800;letter-spacing:.14em;margin:20px 0 8px;width:100%}
+h1{font-size:28px;line-height:1.15;width:100%}
+.meta{color:#bbb;width:100%;margin:10px 0;font-size:14px}.meta b{color:#46d369}
+.desc{color:#ddd;line-height:1.5;width:100%;font-size:15px}
+.actions{display:flex;justify-content:space-around;width:100%;margin:18px 0;color:#ddd;font-size:13px;text-align:center}
+.next{width:100%;margin-top:8px}.next h2{font-size:20px;margin-bottom:12px}
+.eps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.ep{background:linear-gradient(160deg,#2a2118,#141419);border:1px solid #2b2b33;border-radius:12px;padding:18px 8px;text-align:center;color:#eee;font-size:12px;min-height:104px}
+.ep .lock{font-size:22px;display:block;margin-bottom:8px}.ep small{color:#aaa;display:block;margin-top:5px}
+.sound-hint{color:#bbb}
+footer{color:#888}
+@media(max-width:600px){h1{font-size:24px}.eps{grid-template-columns:repeat(2,1fr)}}
+</style>
 <script>
 window.trackStep = function(name){
   if (window.fbq) window.fbq('trackCustom', name);
@@ -93,9 +114,7 @@ window.withParams = function(url) {
 </head>
 <body>
   <div class="page-wrapper">
-    <div class="headline">
-      Protocollo Maschile: contenuti educativi sulla salute e sul benessere maschile
-    </div>
+    <div class="topbar"><div class="logo">Protocollo<span>Maschile</span></div><div class="live">● IN DIRETTA<small>stanno guardando ora</small></div></div>
     <div class="video-container">
       <vturb-smartplayer id="ab-6af2fe7f052f0370d04990d6" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/c042ea0d-e366-417f-b903-726dc83989c3/ab-test/6af2fe7f052f0370d04990d6/player.js", s.async=!0,document.head.appendChild(s); </script> <script>(function(){var c=document.querySelector('.video-container');if(!c)return;var done=function(){c.classList.add('player-ready')};var check=function(){var p=c.querySelector('vturb-smartplayer');if(p&&(p.children.length||p.shadowRoot))done()};new MutationObserver(check).observe(c,{childList:true,subtree:true});setTimeout(done,12000);})();</script>
     </div>
@@ -107,6 +126,17 @@ window.withParams = function(url) {
       </svg>
       Assicurati che l'audio sia attivato
     </div>
+    <div class="eyebrow">SERIE ESCLUSIVA · PROTOCOLLO MASCHILE</div>
+    <h1>Episodio 1 — Il Metodo del Bicarbonato</h1>
+    <div class="meta">25 min · Benessere maschile · HD · <b>Nuovo</b></div>
+    <p class="desc">Nel primo episodio scoprirai il protocollo naturale in 3 fasi che gli uomini over 40 stanno usando per ritrovare energia, vitalità e benessere quotidiano. <strong>Guarda fino alla fine.</strong></p>
+    <div class="actions"><span>▶<br>Guarda</span><span>＋<br>La mia lista</span><span>↗<br>Condividi</span><span>🔖<br>Salva</span></div>
+    <section class="next"><h2>Prossimi episodi</h2><div class="eps">
+      <div class="ep"><span class="lock">🔒</span>EP. 2<br>Le 3 Errori da Evitare<small>Bloccato</small></div>
+      <div class="ep"><span class="lock">🔒</span>EP. 3<br>La Routine della Mattina<small>Bloccato</small></div>
+      <div class="ep"><span class="lock">🔒</span>EP. 4<br>Il Piano dei 7 Giorni<small>Bloccato</small></div>
+      <div class="ep"><span class="lock">🔒</span>EP. 5<br>Domande Frequenti<small>Bloccato</small></div>
+    </div></section>
   </div>
   <div id="exitOfferOverlay" class="exit-offer-overlay" role="dialog" aria-modal="true" aria-labelledby="exitOfferTitle" aria-hidden="true">
     <div class="exit-offer-modal">
