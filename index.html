@@ -5,6 +5,17 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Protocollo Maschile | Italia</title>
+  <link rel="preconnect" href="https://scripts.converteai.net" crossorigin>
+  <link rel="preconnect" href="https://cdn.converteai.net" crossorigin>
+  <link rel="preconnect" href="https://images.converteai.net" crossorigin>
+  <link rel="preconnect" href="https://m3u8.vturb.net" crossorigin>
+  <link rel="preconnect" href="https://license.vturb.com" crossorigin>
+  <link rel="dns-prefetch" href="//scripts.converteai.net">
+  <link rel="dns-prefetch" href="//cdn.converteai.net">
+  <link rel="dns-prefetch" href="//images.converteai.net">
+  <link rel="dns-prefetch" href="//m3u8.vturb.net">
+  <link rel="dns-prefetch" href="//license.vturb.com">
+  <link rel="preload" as="script" href="https://scripts.converteai.net/c042ea0d-e366-417f-b903-726dc83989c3/ab-test/6af2fe7f052f0370d04990d6/player.js">
   <link rel="icon" href="data:,">
   <!-- UTMify: captura de UTMs -->
   <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
@@ -26,12 +37,6 @@
   </script>
   <noscript><img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=951876443979087&ev=PageView&noscript=1"/></noscript>
 
-  <link rel="preconnect" href="https://scripts.converteai.net">
-  <link rel="dns-prefetch" href="//scripts.converteai.net">
-  <link rel="dns-prefetch" href="//cdn.converteai.net">
-  <link rel="dns-prefetch" href="//images.converteai.net">
-  <link rel="dns-prefetch" href="//m3u8.vturb.net">
-  <link rel="dns-prefetch" href="//license.vturb.com">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { width: 100%; min-height: 100%; }
@@ -39,7 +44,11 @@
     .page-wrapper { display: flex; flex-direction: column; align-items: center; width: 100%; flex: 1; justify-content: center; padding: 40px 20px 20px; }
     .headline { width: 100%; max-width: 500px; text-align: center; margin-bottom: 18px; font-family: Georgia, serif; font-size: 24px; font-weight: 700; color: #1a1a1a; line-height: 1.4; }
     .headline span { color: #c0392b; }
-    .video-container { width: 100%; max-width: 500px; position: relative; }
+    .video-container { width: 100%; max-width: 500px; position: relative; aspect-ratio: 9 / 16; background: linear-gradient(160deg, #2b2118, #171310); border-radius: 12px; overflow: hidden; }
+    .video-container::before { content: "Caricamento video..."; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #f2ede4; font-size: 15px; letter-spacing: .02em; z-index: 0; }
+    .video-container.player-ready { background: transparent; }
+    .video-container.player-ready::before { content: none; }
+    .video-container vturb-smartplayer { position: relative; z-index: 1; width: 100%; height: 100%; }
     .sound-hint { margin-top: 14px; display: flex; align-items: center; gap: 7px; color: #555; font-size: 13.5px; letter-spacing: 0.01em; }
     .sound-hint svg { width: 18px; height: 18px; flex-shrink: 0; }
     footer { width: 100%; text-align: center; padding: 32px 0 18px; color: #999; font-size: 12.5px; line-height: 1.7; letter-spacing: 0.01em; }
@@ -88,7 +97,7 @@ window.withParams = function(url) {
       Protocollo Maschile: contenuti educativi sulla salute e sul benessere maschile
     </div>
     <div class="video-container">
-      <vturb-smartplayer id="ab-6af2fe7f052f0370d04990d6" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/c042ea0d-e366-417f-b903-726dc83989c3/ab-test/6af2fe7f052f0370d04990d6/player.js", s.async=!0,document.head.appendChild(s); </script>
+      <vturb-smartplayer id="ab-6af2fe7f052f0370d04990d6" style="display: block; margin: 0 auto; width: 100%; "></vturb-smartplayer> <script type="text/javascript"> var s=document.createElement("script"); s.src="https://scripts.converteai.net/c042ea0d-e366-417f-b903-726dc83989c3/ab-test/6af2fe7f052f0370d04990d6/player.js", s.async=!0,document.head.appendChild(s); </script> <script>(function(){var c=document.querySelector('.video-container');if(!c)return;var done=function(){c.classList.add('player-ready')};var check=function(){var p=c.querySelector('vturb-smartplayer');if(p&&(p.children.length||p.shadowRoot))done()};new MutationObserver(check).observe(c,{childList:true,subtree:true});setTimeout(done,12000);})();</script>
     </div>
     <div class="sound-hint">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
